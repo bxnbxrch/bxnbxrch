@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://widgits-api.up.railway.app/api/line?user=bxnbxrch&theme=dark&accent=6809dc&hide_border=true&style=gradient" width="100%" />
+<img src="widgets/line.svg" width="100%" />
 
 # Ben Birch
 
@@ -30,7 +30,7 @@ Since 2021 I've worked on reverse engineering game clients, memory analysis, int
 
 <td width="45%" valign="top" align="center">
 
-<img src="https://widgits-api.up.railway.app/api/stats?user=bxnbxrch&theme=dark&accent=6809dc&hide_border=true" />
+<img src="widgets/stats.svg" />
 
 </td>
 </tr>
@@ -38,8 +38,8 @@ Since 2021 I've worked on reverse engineering game clients, memory analysis, int
 
 <div align="center">
 
-<img height="165" src="https://widgits-api.up.railway.app/api/languages?user=bxnbxrch&theme=dark&accent=6809dc&hide_border=true" />
-<img height="165" src="https://widgits-api.up.railway.app/api/streak?user=bxnbxrch&theme=dark&accent=6809dc&hide_border=true" />
+<img height="165" src="widgets/languages.svg" />
+<img height="165" src="widgets/streak.svg" />
 
 </div>
 

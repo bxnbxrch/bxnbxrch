@@ -1,0 +1,64 @@
+name: Widgets
+
+on:
+  schedule:
+    - cron: "50 6 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/widgets.yml
+
+permissions:
+  contents: write
+
+concurrency: widgets-${{ github.ref }}
+
+jobs:
+  widgets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the widget renderer
+        uses: actions/checkout@v4
+        with:
+          repository: bxnbxrch/git-profile-widgets-api
+          token: ${{ secrets.METRICS_TOKEN }}
+          path: .renderer
+          persist-credentials: false
+
+      - name: Build the renderer
+        working-directory: .renderer
+        run: npm ci --no-audit --no-fund && npm run build
+
+      - name: Render widgets
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          PORT: "3000"
+        run: |
+          node .renderer/dist/index.js &
+          trap 'kill %1' EXIT
+          curl -sf --retry 15 --retry-delay 1 --retry-connrefused http://localhost:3000/health
+          mkdir -p widgets
+          query='user=bxnbxrch&theme=dark&accent=6809dc&hide_border=true&style=gradient'
+          for name in line stats languages streak; do
+            curl -sSf -D headers.txt -o "$RUNNER_TEMP/$name.svg" "http://localhost:3000/api/$name?$query"
+            # Error cards come back as 200 + no-store: keep the last good image instead.
+            if grep -qi 'no-store' headers.txt; then
+              echo "::error::$name returned an error card"
+              exit 1
+            fi
+          done
+          rm headers.txt
+          for name in line stats languages streak; do mv "$RUNNER_TEMP/$name.svg" widgets/; done
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add widgets
+          git diff --cached --quiet && exit 0
+          git commit -m "Update profile widgets"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
