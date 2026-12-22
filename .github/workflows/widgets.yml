@@ -38,9 +38,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
           PORT: "3000"
           # Dashboard text. Separate list items with |
-          TAGLINE: "Software Engineer · Web Development · CAD Design"
-          ABOUT: "I'm a software engineer working in IT. I also build commission websites and my own products: SideSession, remote desktop for IT support companies, and Trackitect, which turns real roads into Assetto Corsa tracks. Alongside that I design custom car audio parts in CAD. My background is in reverse engineering and native C++."
-          AREAS: "Software engineering for IT|Commission websites|SideSession and Trackitect|Custom car audio parts and CAD design|Reverse engineering and native C++"
+          TAGLINE: "Software Engineer · Reverse Engineering · Web · CAD Design"
+          ABOUT: "I'm a software engineer working in IT. I also build commission websites, my own products SideSession and Trackitect, and custom car audio parts designed in CAD. I still do plenty of reverse engineering and native C++, and have worked on a CS:GO/CS2 movement cheat since 2020."
+          AREAS: "Software engineering for IT|Commission websites|SideSession and Trackitect|Reverse engineering and native C++|CS:GO/CS2 movement cheat, since 2020|Custom car audio parts and CAD design"
           # Public repos to feature, up to 6
           REPOS: "bxnbxrch/railway-tui,bxnbxrch/spotui,bxnbxrch/PyMailSplitter,bxnbxrch/vscode-action-cursor,bxnbxrch/usvg-with-binaries,bxnbxrch/bhop-macro"
           STACK: "C|C++|C#|TypeScript|JavaScript|Python|x86-64 Assembly"
