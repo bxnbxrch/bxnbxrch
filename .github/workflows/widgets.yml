@@ -36,22 +36,31 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
           PORT: "3000"
+          # Dashboard text. Separate list items with |
+          TAGLINE: "Reverse Engineering · C++ · Full-Stack Development"
+          ABOUT: "I reverse engineer software and build native C++ tooling, specialising in binary analysis, game internals and low-level systems. Since 2021 I've worked on reverse engineering game clients, memory analysis, internal tooling and full-stack products, including MakeDevice."
+          AREAS: "Binary analysis and reverse engineering|Native C++ libraries and tooling|Memory analysis and Windows internals|Game client research|Full-stack product development"
+          STACK: "C|C++|C#|TypeScript|JavaScript|Python|x86-64 Assembly"
         run: |
           node .renderer/dist/index.js &
           trap 'kill %1' EXIT
           curl -sf --retry 15 --retry-delay 1 --retry-connrefused http://localhost:3000/health
-          mkdir -p widgets
-          query='user=bxnbxrch&theme=dark&accent=6809dc&hide_border=true&style=gradient'
-          for name in line stats languages streak; do
-            curl -sSf -D headers.txt -o "$RUNNER_TEMP/$name.svg" "http://localhost:3000/api/$name?$query"
+          for theme in dark light; do
+            curl -sSf -G -D headers.txt -o "$RUNNER_TEMP/dashboard-$theme.svg" http://localhost:3000/api/dashboard \
+              -d user=bxnbxrch -d accent=6809dc -d "theme=$theme" \
+              --data-urlencode "tagline=$TAGLINE" \
+              --data-urlencode "about=$ABOUT" \
+              --data-urlencode "areas=$AREAS" \
+              --data-urlencode "stack=$STACK"
             # Error cards come back as 200 + no-store: keep the last good image instead.
             if grep -qi 'no-store' headers.txt; then
-              echo "::error::$name returned an error card"
+              echo "::error::$theme dashboard returned an error card"
               exit 1
             fi
           done
           rm headers.txt
-          for name in line stats languages streak; do mv "$RUNNER_TEMP/$name.svg" widgets/; done
+          mkdir -p widgets
+          mv "$RUNNER_TEMP"/dashboard-*.svg widgets/
 
       - name: Commit
         run: |
