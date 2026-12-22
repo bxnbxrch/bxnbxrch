@@ -48,22 +48,24 @@ jobs:
           trap 'kill %1' EXIT
           curl -sf --retry 15 --retry-delay 1 --retry-connrefused http://localhost:3000/health
           for theme in dark light; do
-            curl -sSf -G -D headers.txt -o "$RUNNER_TEMP/dashboard-$theme.svg" http://localhost:3000/api/dashboard \
-              -d user=bxnbxrch -d "theme=$theme" \
-              --data-urlencode "tagline=$TAGLINE" \
-              --data-urlencode "about=$ABOUT" \
-              --data-urlencode "areas=$AREAS" \
-              --data-urlencode "stack=$STACK" \
-              --data-urlencode "repos=$REPOS"
-            # Error cards come back as 200 + no-store: keep the last good image instead.
-            if grep -qi 'no-store' headers.txt; then
-              echo "::error::$theme dashboard returned an error card"
-              exit 1
-            fi
+            for part in top main; do
+              curl -sSf -G -D headers.txt -o "$RUNNER_TEMP/$part-$theme.svg" http://localhost:3000/api/dashboard \
+                -d user=bxnbxrch -d "theme=$theme" -d "part=$part" \
+                -d tz=Europe/London -d exclude=contribution-art \
+                --data-urlencode "tagline=$TAGLINE" \
+                --data-urlencode "about=$ABOUT" \
+                --data-urlencode "areas=$AREAS" \
+                --data-urlencode "stack=$STACK" \
+                --data-urlencode "repos=$REPOS"
+              # Error cards come back as 200 + no-store: keep the last good image instead.
+              if grep -qi 'no-store' headers.txt; then
+                echo "::error::$part ($theme) returned an error card"
+                exit 1
+              fi
+            done
           done
           rm headers.txt
-          mkdir -p widgets
-          mv "$RUNNER_TEMP"/dashboard-*.svg widgets/
+          mv "$RUNNER_TEMP"/{top,main}-{dark,light}.svg widgets/
 
       - name: Commit
         run: |
