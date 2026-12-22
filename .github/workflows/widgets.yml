@@ -1,4 +1,5 @@
 name: Widgets
+# Draws the images in widgets/ with bxnbxrch/git-profile-widgets-api.
 
 on:
   schedule:
