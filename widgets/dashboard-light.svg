@@ -11,7 +11,7 @@
 <rect x="0.5" y="0.5" width="210" height="103" rx="10" fill="var(--panel)" stroke="var(--border)"/>
 
 <text x="20" y="30" class="label">Contributions</text>
-<text x="20" y="63" class="num">1,589</text>
+<text x="20" y="63" class="num">1,590</text>
 <text x="20" y="86" class="sub">Last 12 months</text></g><g transform="translate(223,168)">
 <rect x="0.5" y="0.5" width="210" height="103" rx="10" fill="var(--panel)" stroke="var(--border)"/>
 
@@ -56,7 +56,7 @@
 <text x="249.83333333333334" y="202" class="label" text-anchor="middle">2024</text><rect x="297.5" y="179.2" width="36" height="4.8" rx="3" fill="var(--accent)"/>
 <text x="315.5" y="172.2" class="body" text-anchor="middle">68</text>
 <text x="315.5" y="202" class="label" text-anchor="middle">2025</text><rect x="363.1666666666667" y="72.0" width="36" height="112.0" rx="3" fill="var(--accent)"/>
-<text x="381.1666666666667" y="65.0" class="body" text-anchor="middle">1,585</text>
+<text x="381.1666666666667" y="65.0" class="body" text-anchor="middle">1,586</text>
 <text x="381.1666666666667" y="202" class="label" text-anchor="middle">2026</text><line x1="20" y1="184.5" x2="414" y2="184.5" stroke="var(--border)"/></g><g transform="translate(0,718)">
 <rect x="0.5" y="0.5" width="433" height="189" rx="10" fill="var(--panel)" stroke="var(--border)"/>
 <text x="20" y="32" class="title">What I work on</text><rect x="20" y="51" width="6" height="6" rx="1.5" fill="var(--highlight)"/>
