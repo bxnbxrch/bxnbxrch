@@ -7,6 +7,4 @@
 
 <picture><source media="(prefers-color-scheme: light)" srcset="widgets/activity-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="widgets/activity-dark.svg" /><img src="widgets/activity-dark.svg" width="100%" alt="GitHub contributions over the last year, by week and by day." /></picture>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="widgets/city-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="widgets/city-dark.svg" /><img src="widgets/city-dark.svg" width="100%" alt="Contribution city: a night-time city that builds up year by year from the first commit." /></picture>
-
 <picture><source media="(prefers-color-scheme: light)" srcset="widgets/details-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="widgets/details-dark.svg" /><img src="widgets/details-dark.svg" width="100%" alt="Public repo languages, commit streaks, commits by time of day and weekday, public projects, and stack: C, C++, C#, TypeScript, JavaScript, Python, x86-64 Assembly." /></picture>
