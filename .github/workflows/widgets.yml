@@ -48,7 +48,7 @@ jobs:
           trap 'kill %1' EXIT
           curl -sf --retry 15 --retry-delay 1 --retry-connrefused http://localhost:3000/health
           for theme in dark light; do
-            for part in top city main; do
+            for part in top main; do
               curl -sSf -G -D headers.txt -o "$RUNNER_TEMP/$part-$theme.svg" http://localhost:3000/api/dashboard \
                 -d user=bxnbxrch -d "theme=$theme" -d "part=$part" \
                 -d tz=Europe/London -d exclude=contribution-art \
@@ -65,7 +65,7 @@ jobs:
             done
           done
           rm headers.txt
-          mv "$RUNNER_TEMP"/{top,city,main}-{dark,light}.svg widgets/
+          mv "$RUNNER_TEMP"/{top,main}-{dark,light}.svg widgets/
 
       - name: Commit
         run: |

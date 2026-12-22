@@ -5,6 +5,4 @@
 <a href="https://trackitect.xyz"><picture><source media="(prefers-color-scheme: light)" srcset="widgets/trackitect-light.webp" /><source media="(prefers-color-scheme: dark)" srcset="widgets/trackitect-dark.webp" /><img src="widgets/trackitect-dark.webp" width="49%" alt="Trackitect: draw a route on the map and get an installable Assetto Corsa track of the real road." /></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="widgets/city-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="widgets/city-dark.svg" /><img src="widgets/city-dark.svg" width="100%" alt="My year on GitHub as a slowly turning 3D city. Every day is a building: busier days are taller, quiet days are parks." /></picture>
-
 <picture><source media="(prefers-color-scheme: light)" srcset="widgets/main-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="widgets/main-dark.svg" /><img src="widgets/main-dark.svg" width="100%" alt="GitHub activity over the last year, languages, commits by time of day, public projects, and stack: C, C++, C#, TypeScript, JavaScript, Python, x86-64 Assembly." /></picture>
