@@ -38,9 +38,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN }}
           PORT: "3000"
           # Dashboard text. Separate list items with |
-          TAGLINE: "Reverse Engineering · C++ · Full-Stack Development"
-          ABOUT: "I reverse engineer software and build native C++ tooling, specialising in binary analysis, game internals and low-level systems. Since 2021 I've worked on reverse engineering game clients, memory analysis, internal tooling and full-stack products, including MakeDevice."
-          AREAS: "Binary analysis and reverse engineering|Native C++ libraries and tooling|Memory analysis and Windows internals|Game client research|Full-stack product development"
+          TAGLINE: "Software Engineer · Web Development · CAD Design"
+          ABOUT: "I'm a software engineer working in IT. I also build commission websites and my own products: SideSession, remote desktop for IT support companies, and Trackitect, which turns real roads into Assetto Corsa tracks. Alongside that I design custom car audio parts in CAD. My background is in reverse engineering and native C++."
+          AREAS: "Software engineering for IT|Commission websites|SideSession and Trackitect|Custom car audio parts and CAD design|Reverse engineering and native C++"
           # Public repos to feature, up to 6
           REPOS: "bxnbxrch/railway-tui,bxnbxrch/spotui,bxnbxrch/PyMailSplitter,bxnbxrch/vscode-action-cursor,bxnbxrch/usvg-with-binaries,bxnbxrch/bhop-macro"
           STACK: "C|C++|C#|TypeScript|JavaScript|Python|x86-64 Assembly"
