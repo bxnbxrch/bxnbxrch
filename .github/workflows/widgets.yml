@@ -39,7 +39,7 @@ jobs:
           PORT: "3000"
           # Dashboard text. Separate list items with |
           TAGLINE: "Software Engineer · Reverse Engineering · Web · CAD Design"
-          ABOUT: "I'm a software engineer working in IT. I also build commission websites, my own products SideSession and Trackitect, and custom car audio parts designed in CAD. I still do plenty of reverse engineering and native C++, and have worked on a CS:GO/CS2 movement cheat since 2020."
+          ABOUT: "Software engineer in IT. Reverse engineering and native C++, including a CS:GO/CS2 movement cheat since 2020. Commission websites. Custom car audio parts and CAD design."
           AREAS: "Software engineering for IT|Commission websites|SideSession and Trackitect|Reverse engineering and native C++|CS:GO/CS2 movement cheat, since 2020|Custom car audio parts and CAD design"
           # Public repos to feature, up to 6
           REPOS: "bxnbxrch/railway-tui,bxnbxrch/spotui,bxnbxrch/PyMailSplitter,bxnbxrch/vscode-action-cursor,bxnbxrch/usvg-with-binaries,bxnbxrch/bhop-macro"
